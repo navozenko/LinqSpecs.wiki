@@ -4,7 +4,7 @@ LinqSpec is a framework that will help you to create specifications for Linq que
 
 Almost all users of Linq create specifications in their daily work, but most of them write those specifications scattered all over the code. The idea behind this project is to help the user to write, test and expose specifications as first-class objects. You will learn how to use LinqSpec in this brief document.
 
-_Note: This is a fork project from the original project [linqspecs.codeplex.com](https://linqspecs.codeplex.com) by jfromaniello_
+_Note: This is a fork project from the original project [linqspecs.codeplex.com](https://linqspecs.codeplex.com) by [jfromaniello](https://github.com/jfromaniello)_
 
 ### Defining simple specifications
 
