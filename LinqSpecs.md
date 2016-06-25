@@ -78,7 +78,8 @@ The result of and'ing, or'ing and negating specifications implements equality me
            .Equals(new CustomerFromCountry("Argentina") && new CustomerPreferred());
 
 This is an useful feature when you are writing Asserts in your unit tests.
-**Note: your custom Specifications must implement equality members. Also make sure including spec parameters in the Equals member.**
+
+_Note: your custom Specifications must implement equality members. Also make sure including spec parameters in the Equals member._
 
 ### Alternative way to expose specifications
 
