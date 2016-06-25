@@ -1,3 +1,5 @@
+![](https://github.com/navozenko/LinqSpecs/blob/master/logo.png)
+
 ### Introduction
 
 LinqSpec is a framework that will help you to create specifications for LINQ queries. You can read more about the specification pattern [here](http://en.wikipedia.org/wiki/Specification_pattern).
