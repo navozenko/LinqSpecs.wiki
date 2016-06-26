@@ -36,7 +36,7 @@ Simple as is, to use this class, your repository or DAO should implement these k
 
     public IEnumerable<T> GetMatches(Specification<T> specification)
     {
-        return [a queryable source].Where(specification.IsSatisfied());
+        return [a queryable source].Where(specification.IsSatisfied()).ToList();
     }
     
     public int Count(Specification<T> specification)
