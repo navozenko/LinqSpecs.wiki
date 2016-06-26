@@ -19,7 +19,7 @@ So this is our implementation:
 
     public class CustomersFromCountry : Specification<Country>
     {
-        private readonly Country country;
+        readonly Country country;
     
         public CustomersFromCountry(Country country)
         {
@@ -34,12 +34,12 @@ So this is our implementation:
 
 Simple as is, to use this class, your repository or DAO should implement these kind of methods:
 
-    public IEnumerable<T> FindAll<T>(Specification<T> specification)
+    public IEnumerable<T> GetMatches(Specification<T> specification)
     {
         return [a queryable source].Where(specification.IsSatisfied());
     }
     
-    public int Count<T>(Specification<T> specification)
+    public int Count(Specification<T> specification)
     {
         return [a queryable source].Count(specification.IsSatisfied());
     }
@@ -47,7 +47,7 @@ Simple as is, to use this class, your repository or DAO should implement these k
 The usage is very simple:
 
     var customersFromArgentina =
-          customersDao.Retrieve(new CustomersFromCountry(Countries.Argentina));
+          customers.GetMatches(new CustomersFromCountry(Countries.Argentina));
 
 ### Specifications and boolean operators
 
@@ -79,8 +79,6 @@ The result of and'ing, or'ing and negating specifications implements equality me
 
 This is an useful feature when you are writing Asserts in your unit tests.
 
-_Note: your custom Specifications must implement equality members. Also make sure including spec parameters in the Equals member._
-
 ### Alternative way to expose specifications
 
 An alternative way of exposing specifications is with a static class:
@@ -102,7 +100,7 @@ An alternative way of exposing specifications is with a static class:
 
 Usage:
 
-    customersDao.FindAll(
+    customers.GetMatches(
         CustomerSpecs.FromCountry(argentina) &&
         CustomerSpecs.EligibleForDiscount(3223));
 
