@@ -17,7 +17,7 @@ In order to define our first specification named "CustomersFromCountry" we need 
 
 So this is our implementation:
 
-    public class CustomersFromCountry : Specification<Country>
+    public class CustomerFromCountrySpecification : Specification<Country>
     {
         readonly Country country;
     
@@ -34,29 +34,35 @@ So this is our implementation:
 
 Simple as is, to use this class, your repository or DAO should implement these kind of methods:
 
-    public IEnumerable<T> Find(Specification<T> specification)
+    public class CustomerRepository
     {
-        return [a queryable source].Where(specification.IsSatisfied()).ToList();
-    }
+        ...
+
+        public IEnumerable<T> Find(Specification<T> specification)
+        {
+            return [a queryable source].Where(specification).ToList();
+        }
     
-    public int Count(Specification<T> specification)
-    {
-        return [a queryable source].Count(specification.IsSatisfied());
+        public int Count(Specification<T> specification)
+        {
+            return [a queryable source].Count(specification);
+        }
     }
 
 The usage is very simple:
 
-    var customersFromArgentina =
-          customers.Find(new CustomersFromCountry(Countries.Argentina));
+    var customers = new CustomerRepository();
+    var specification = new CustomerFromCountrySpecification(Countries.Argentina);
+    var customersFromArgentina = customers.Find(specification);
 
 ### Specifications and boolean operators
 
 One of the most interesting features of LinqSpecs is that you can operate known specifications with "!", "&&" and "||".
 For example:
 
-    var fromArgentina = new CustomersFromCountry(Countries.Argentina);
-    var preferred = new CustomersPreferred();
-    var result = customers.Find(fromArgentina && !preferred);
+    var spec1 = new CustomerFromCountrySpecification(Countries.Argentina);
+    var spec2 = new CustomerPreferredSpecification();
+    var result = customers.Find(spec1 && !spec2);
 
 This code returns all customers from Argentina that are not preferred. The & operator work as an && (AndAlso) operator. The same for | and ||.
 
@@ -67,15 +73,11 @@ The result of and'ing, or'ing and negating specifications implements equality me
     // This returns true
     (spec1 && spec2).Equals(spec1 && spec2);
 
-    // This returns false, because AndAlso and OrElse are not commutable operations
-    (spec1 && spec2).Equals(spec2 && spec1);
-
     // This returns true
     (spec1 && (spec2 || !spec3)).Equals(spec1 && (spec2 || !spec3));
 
-    // This returns true
-    (new CustomerFromCountry("Argentina") && new CustomerPreferred)
-           .Equals(new CustomerFromCountry("Argentina") && new CustomerPreferred());
+    // This returns false, because AndAlso and OrElse are not commutable operations
+    (spec1 && spec2).Equals(spec2 && spec1);
 
 This is an useful feature when you are writing Asserts in your unit tests.
 
