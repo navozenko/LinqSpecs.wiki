@@ -12,7 +12,7 @@ In order to define our first specification named "CustomersFromCountry" we need 
 
     public abstract class Specification<T>
     {
-        public abstract Expression<Func<T, bool>> IsSatisfiedBy();
+        public abstract Expression<Func<T, bool>> ToExpression();
     }
 
 So this is our implementation:
@@ -26,7 +26,7 @@ So this is our implementation:
             this.country = country;
         }
 
-        public override Expression<Func<Country, bool>> IsSatisfiedBy()
+        public override Expression<Func<Country, bool>> ToExpression()
         { 
             return c => c.Country == country;
         }
@@ -34,7 +34,7 @@ So this is our implementation:
 
 Simple as is, to use this class, your repository or DAO should implement these kind of methods:
 
-    public IEnumerable<T> GetMatches(Specification<T> specification)
+    public IEnumerable<T> Find(Specification<T> specification)
     {
         return [a queryable source].Where(specification.IsSatisfied()).ToList();
     }
@@ -47,7 +47,7 @@ Simple as is, to use this class, your repository or DAO should implement these k
 The usage is very simple:
 
     var customersFromArgentina =
-          customers.GetMatches(new CustomersFromCountry(Countries.Argentina));
+          customers.Find(new CustomersFromCountry(Countries.Argentina));
 
 ### Specifications and boolean operators
 
@@ -56,7 +56,7 @@ For example:
 
     var fromArgentina = new CustomersFromCountry(Countries.Argentina);
     var preferred = new CustomersPreferred();
-    var result = customersDao.Retrieve(fromArgentina && !preferred);
+    var result = customers.Find(fromArgentina && !preferred);
 
 This code returns all customers from Argentina that are not preferred. The & operator work as an && (AndAlso) operator. The same for | and ||.
 
@@ -100,7 +100,7 @@ An alternative way of exposing specifications is with a static class:
 
 Usage:
 
-    customers.GetMatches(
+    customers.Find(
         CustomerSpecs.FromCountry(argentina) &&
         CustomerSpecs.EligibleForDiscount(3223));
 
