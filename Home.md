@@ -85,7 +85,7 @@ This is an useful feature when you are writing Asserts in your unit tests.
 
 An alternative way of exposing specifications is with a static class:
 
-    public static CustomerSpecs
+    public static CustomerSpecifications
     {
         public static Specification<Customer> FromCountry(Country country) 
         { 
@@ -103,8 +103,8 @@ An alternative way of exposing specifications is with a static class:
 Usage:
 
     customers.Find(
-        CustomerSpecs.FromCountry(argentina) &&
-        CustomerSpecs.EligibleForDiscount(3223));
+        CustomerSpecifications.FromCountry(argentina) &&
+        CustomerSpecifications.EligibleForDiscount(3223));
 
 ### The AdHocSpecification
 
