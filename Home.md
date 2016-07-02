@@ -131,7 +131,7 @@ The AdHocSpecification is an alternative way to write a specification without wr
 
     var specification = new AdHocSpecification<Customer>(c => c.IsPreferred && !c.HasDebt);
 
-### Serialization of specification
+### Specification serialization
 
 All specifications in the LinqSpecs library support serialization. If you want to make your own specification was serializable, mark it by attribute SerializableAttribute.
 
