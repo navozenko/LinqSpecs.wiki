@@ -59,7 +59,7 @@ The usage is very simple:
 
 ### Specifications and boolean operators
 
-One of the most interesting features of LinqSpecs is that you can operate known specifications with "!", "&", "|", "&&" and "||".
+One of the most interesting features of LinqSpecs is that you can operate known specifications with "!", "&&" and "||".
 For example:
 
     var spec1 = new CustomerFromCountrySpecification(Countries.Argentina);
