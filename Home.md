@@ -17,18 +17,20 @@ In order to define our first specification named "CustomersFromCountry" we need 
 
 So this is our implementation:
 
-    public class CustomerFromCountrySpecification : Specification<Country>
+    using LinqSpecs;
+
+    public class CustomerFromCountrySpecification : Specification<Customer>
     {
-        readonly Country country;
+        public Country { get; set; }
     
         public CustomersFromCountry(Country country)
         {
-            this.country = country;
+            Country = country;
         }
 
         public override Expression<Func<Country, bool>> ToExpression()
         { 
-            return c => c.Country == country;
+            return c => c.Country == Country;
         }
     }
 
@@ -118,11 +120,13 @@ The TrueSpecification is satisfied by any object. The FalseSpecification is not 
 
 These specifications can be useful when you want to retrieve all items from a data source or when you are building a chain of several specifications. For example:
 
-    Specification<Customer> spec = new FalseSpecification<Customer>();
+    Specification<Customer> specification = new FalseSpecification<Customer>();
     foreach (var country in countries)
-        spec |= new CustomerFromCountrySpecification(country);
-    return spec;
+        specification |= new CustomerFromCountrySpecification(country);
+    return specification;
 
 ### AdHocSpecification
 
 The AdHocSpecification is an alternative way to write a specification without writing a class. You should not abuse of them, and try to write those in a single place as explained above. Also AdHocSpecification doesn't implement Equals, so two AdHocSpecifications are equal only if they are the same instance.
+
+    var specification = new AdHocSpecification<Customer>(c => c.IsPreferred && !c.HasDebt);
