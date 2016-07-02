@@ -10,6 +10,7 @@ _Note: This is a fork of the original project [linqspecs.codeplex.com](https://l
 
 In order to define our first specification named "CustomersFromCountry" we need to inherit from LinqSpec.Specification<T>:
 
+    [Serializable]
     public abstract class Specification<T>
     {
         public abstract Expression<Func<T, bool>> ToExpression();
@@ -19,6 +20,7 @@ So this is our implementation:
 
     using LinqSpecs;
 
+    [Serializable]
     public class CustomerFromCountrySpecification : Specification<Customer>
     {
         public Country { get; set; }
