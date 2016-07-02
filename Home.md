@@ -10,7 +10,6 @@ _Note: This is a fork of the original project [linqspecs.codeplex.com](https://l
 
 In order to define our first specification named "CustomersFromCountry" we need to inherit from LinqSpec.Specification<T>:
 
-    [Serializable]
     public abstract class Specification<T>
     {
         public abstract Expression<Func<T, bool>> ToExpression();
@@ -20,7 +19,6 @@ So this is our implementation:
 
     using LinqSpecs;
 
-    [Serializable]
     public class CustomerFromCountrySpecification : Specification<Customer>
     {
         public Country { get; set; }
@@ -132,3 +130,13 @@ These specifications can be useful when you want to retrieve all items from a da
 The AdHocSpecification is an alternative way to write a specification without writing a class. You should not abuse of them, and try to write those in a single place as explained above. Also AdHocSpecification doesn't implement Equals, so two AdHocSpecifications are equal only if they are the same instance.
 
     var specification = new AdHocSpecification<Customer>(c => c.IsPreferred && !c.HasDebt);
+
+### Serialization of specification
+
+All specifications in the LinqSpecs library supports serialization. If you want to make your own specification was serializable, mark it by attribute SerializableAttribute.
+
+    [Serializable]
+    public class CustomerSpecification : Specification<Customer>
+    {
+        ...
+    }
