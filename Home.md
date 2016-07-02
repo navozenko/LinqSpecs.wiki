@@ -133,7 +133,7 @@ The AdHocSpecification is an alternative way to write a specification without wr
 
 ### Serialization of specification
 
-All specifications in the LinqSpecs library supports serialization. If you want to make your own specification was serializable, mark it by attribute SerializableAttribute.
+All specifications in the LinqSpecs library support serialization. If you want to make your own specification was serializable, mark it by attribute SerializableAttribute.
 
     [Serializable]
     public class CustomerSpecification : Specification<Customer>
