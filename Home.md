@@ -106,6 +106,27 @@ Usage:
         CustomerSpecifications.FromCountry(argentina) &&
         CustomerSpecifications.EligibleForDiscount(3223));
 
-### The AdHocSpecification
+### AdHocSpecification
 
 The AdHocSpecification is an alternative way to write an specification without writing a class. You should not abuse of them, and try to write those in a single place as explained above. Also AdHocSpecification doesn't implement Equals, so two AdHocSpecifications are equal only if they are the same instance.
+
+### TrueSpecification and FalseSpecification
+
+Its are degenerate cases of specifications. The TrueSpecification is satisfied by any object. The FalseSpecification on the contrary is not satisfied by any object.
+
+    // This returns all customers
+    customers.Find(new TrueSpecification());
+
+    // This returns nothing
+    customers.Find(new FalseSpecification());
+
+The True- and FalseSpecification can be useful when you want to retrieve all items from a data source or when you are building a chain of several specifications. For example:
+
+    Specification<Customer> spec = new FalseSpecification<Customer>();
+    if (...any condition...)
+        spec |= new OnlineCustomerSpecification();
+    if (...any condition...)
+        spec |= new NewCustomerSpecification();
+    if (...any condition...)
+        spec |= new OldCustomerSpecification();
+    return spec;
