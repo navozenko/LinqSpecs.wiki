@@ -4,9 +4,9 @@ Almost all users of LINQ create specifications in their daily work, but most of 
 
 ## Resources
 
-* [Getting Started](/navozenko/LinqSpecs/wiki/Getting-Started)
+* [Defining Specifications](/navozenko/LinqSpecs/wiki/Defining-Specifications)
 * [Operations](/navozenko/LinqSpecs/wiki/Operations)
-* [Standard specifications](/navozenko/LinqSpecs/wiki/Standard-specifications)
-* [In-memory queries](/navozenko/LinqSpecs/wiki/Queries)
+* [Standard Specifications](/navozenko/LinqSpecs/wiki/Standard-specifications)
+* [In-memory Queries](/navozenko/LinqSpecs/wiki/Queries)
 
 _Note: This is a fork of the original project [linqspecs.codeplex.com](https://linqspecs.codeplex.com) by [José F. Romaniello](https://github.com/jfromaniello)_
