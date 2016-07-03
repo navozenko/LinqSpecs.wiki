@@ -62,21 +62,6 @@ For example:
 
 This code returns all customers from Argentina that are not preferred. The & operator work as an && (AndAlso) operator. The same for | and ||.
 
-### Comparing specifications
-
-The result of and'ing, or'ing and negating specifications implements equality members. That's said:
-
-    // This returns true
-    (spec1 && spec2).Equals(spec1 && spec2);
-
-    // This returns true
-    (spec1 && (spec2 || !spec3)).Equals(spec1 && (spec2 || !spec3));
-
-    // This returns false, because AndAlso and OrElse are not commutable operations
-    (spec1 && spec2).Equals(spec2 && spec1);
-
-This is an useful feature when you are writing Asserts in your unit tests.
-
 ### Alternative way to expose specifications
 
 An alternative way of exposing specifications is with a static class:
@@ -124,6 +109,21 @@ These specifications can be useful when you want to retrieve all items from a da
 The AdHocSpecification is an alternative way to write a specification without writing a class. You should not abuse of them, and try to write those in a single place as explained above. Also AdHocSpecification doesn't implement Equals, so two AdHocSpecifications are equal only if they are the same instance.
 
     var spec = new AdHocSpecification<Customer>(c => c.IsPreferred && !c.HasDebt);
+
+### Comparing specifications
+
+The result of and'ing, or'ing and negating specifications implements equality members. That's said:
+
+    // This returns true
+    (spec1 && spec2).Equals(spec1 && spec2);
+
+    // This returns true
+    (spec1 && (spec2 || !spec3)).Equals(spec1 && (spec2 || !spec3));
+
+    // This returns false, because AndAlso and OrElse are not commutable operations
+    (spec1 && spec2).Equals(spec2 && spec1);
+
+This is an useful feature when you are writing Asserts in your unit tests.
 
 ### Specification serialization
 
