@@ -6,51 +6,6 @@ Almost all users of LINQ create specifications in their daily work, but most of 
 
 _Note: This is a fork of the original project [linqspecs.codeplex.com](https://linqspecs.codeplex.com) by [José F. Romaniello](https://github.com/jfromaniello)_
 
-### Defining simple specifications
-
-In order to define our first specification named "CustomerFromCountrySpec" we need to inherit from LinqSpec.Specification<T>:
-
-    public abstract class Specification<T>
-    {
-        public abstract Expression<Func<T, bool>> ToExpression();
-    }
-
-So this is our implementation:
-
-    using LinqSpecs;
-
-    public class CustomerFromCountrySpec : Specification<Customer>
-    {
-        public Country { get; set; }
-    
-        public CustomerFromCountrySpec(Country country)
-        {
-            Country = country;
-        }
-
-        public override Expression<Func<Country, bool>> ToExpression()
-        { 
-            return c => c.Country == Country;
-        }
-    }
-
-Simple as is, to use this class, your repository or DAO should implement these kind of methods:
-
-    public IEnumerable<T> Find(Specification<T> specification)
-    {
-        return [a queryable source].Where(specification).ToList();
-    }
-    
-    public int Count(Specification<T> specification)
-    {
-        return [a queryable source].Count(specification);
-    }
-
-The usage is very simple:
-
-    var spec = new CustomerFromCountrySpec(Countries.Argentina);
-    var customersFromArgentina = customerRepository.Find(spec);
-
 ### Specifications and boolean operators
 
 One of the most interesting features of LinqSpecs is that you can operate known specifications with "!", "&&" and "||".
@@ -61,31 +16,6 @@ For example:
     var result = customerRepository.Find(spec1 && !spec2);
 
 This code returns all customers from Argentina that are not preferred. The & operator work as an && (AndAlso) operator. The same for | and ||.
-
-### Alternative way to expose specifications
-
-An alternative way of exposing specifications is with a static class:
-
-    public static CustomerSpecs
-    {
-        public static Specification<Customer> FromCountry(Country country) 
-        { 
-            return new CustomerFromCountrySpec(country);
-        }
-
-        public static Specification<Customer> EligibleForDiscount(decimal discount)
-        {
-            return new AdHocSpecification<Customer>(
-                c => c.IsPreferred && !c.HasDebt &&
-                     c.LastPurchaseDate > DateTime.Today.AddDays(-30));
-        }
-    }
-
-Usage:
-
-    customerRepository.Find(
-        CustomerSpecs.FromCountry(argentina) &&
-        CustomerSpecs.EligibleForDiscount(3223));
 
 ### AdHocSpecification
 
