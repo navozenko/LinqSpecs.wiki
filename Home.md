@@ -41,12 +41,12 @@ Simple as is, to use this class, your repository or DAO should implement these k
         // А queryable source 
         IQueryable<Customer> _customers = ...
  
-        public IEnumerable<T> Find(Specification<T> specification)
+        public IEnumerable<Customer> Find(Specification<Customer> specification)
         {
             return _customers.Where(specification).ToList();
         }
     
-        public int Count(Specification<T> specification)
+        public int Count(Specification<Customer> specification)
         {
             return _customers.Count(specification);
         }
