@@ -144,7 +144,7 @@ All specifications in the LinqSpecs library support serialization. If you want t
 
 Currently the AdHocSpecification class has limited support for serialization and does not allow to serialize an expression tree in some cases. For example, it can not serialize expression that contains calls of private members.
 
-### Why does LinqSpecs use expression trees
+### Why does LinqSpecs use expression trees?
 
 In classic implementation of the specification pattern by Eric Evans and Martin Fowler a Specification class has one method called IsSatisfiedBy that returns a boolean value:
 
@@ -152,4 +152,4 @@ In classic implementation of the specification pattern by Eric Evans and Martin 
 
 This method checks whether the candidate object matches some criteria. Such approach is simple and convenient when a query is executed in memory, but it can't be used in queries to a database.
 
-In the LinqSpecs all specifications produce an Expression\<Func\<T, bool\>\> which can be translated to a piece of SQL query, or MongoDb query, or anything. You can pass expression as a query filter to Entity Framework or NHibernate for example.
+In LinqSpecs all specifications produce an Expression\<Func\<T, bool\>\> which can be translated to a piece of SQL query, or MongoDb query, or anything. You can pass expression as a query filter to Entity Framework or NHibernate for example.
