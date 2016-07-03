@@ -160,7 +160,7 @@ An expression can be translated to a piece of SQL query, or MongoDb query, or an
 
 ### In-memory queries
 
-Although the LinqSpecs is targeted towards IQueryable\<T\> data source, it is possible to use LinqSpecs specifications for filtering an IEnumerable\<T\> collections and also for other checks in memory:
+Although the LinqSpecs is targeted towards IQueryable\<T\> data source, it is possible to use LinqSpecs specifications for filtering IEnumerable\<T\> collections and also for other checks in memory:
 
     IEnumerable<Customer> customers = ...
     var spec = new CustomerFromCountrySpec(Country.Argentina);
