@@ -156,4 +156,4 @@ In LinqSpecs all specifications produce an expression tree:
 
     Expression<Func<T, bool>> ToExpression()
 
-An expression can be translated to a piece of SQL query, or MongoDb query, or anything. For example, you can pass expression as a query filter to Entity Framework or NHibernate, your filter will be processed on the server side.
+An expression can be translated to a piece of SQL query, or MongoDb query, or anything. For example, you can pass expression as a filter to IQueryable<T> data source from Entity Framework or NHibernate, your filter will be processed on the server side.
