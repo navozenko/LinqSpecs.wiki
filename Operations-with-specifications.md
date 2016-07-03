@@ -1,3 +1,5 @@
+### Logical operators AND, OR, NOT
+
 One of the most interesting features of LinqSpecs is that you can operate known specifications with "!", "&&" and "||".
 For example:
 
