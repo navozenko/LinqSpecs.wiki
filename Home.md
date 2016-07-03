@@ -48,9 +48,8 @@ Simple as is, to use this class, your repository or DAO should implement these k
 
 The usage is very simple:
 
-    var customers = ...  // Our customer repository
     var spec = new CustomerFromCountrySpec(Countries.Argentina);
-    var customersFromArgentina = customers.Find(spec);
+    var customersFromArgentina = customerRepository.Find(spec);
 
 ### Specifications and boolean operators
 
@@ -59,7 +58,7 @@ For example:
 
     var spec1 = new CustomerFromCountrySpec(Countries.Argentina);
     var spec2 = new CustomerPreferredSpec();
-    var result = customers.Find(spec1 && !spec2);
+    var result = customerRepository.Find(spec1 && !spec2);
 
 This code returns all customers from Argentina that are not preferred. The & operator work as an && (AndAlso) operator. The same for | and ||.
 
@@ -99,7 +98,7 @@ An alternative way of exposing specifications is with a static class:
 
 Usage:
 
-    customers.Find(
+    customerRepository.Find(
         CustomerSpecs.FromCountry(argentina) &&
         CustomerSpecs.EligibleForDiscount(3223));
 
@@ -108,10 +107,10 @@ Usage:
 The TrueSpecification is satisfied by any object. The FalseSpecification is not satisfied by any object.
 
     // This returns all customers
-    customers.Find(new TrueSpecification<Customer>());
+    customerRepository.Find(new TrueSpecification<Customer>());
 
     // This returns nothing
-    customers.Find(new FalseSpecification<Customer>());
+    customerRepository.Find(new FalseSpecification<Customer>());
 
 These specifications can be useful when you want to retrieve all items from a data source or when you are building a chain of several specifications. For example:
 
@@ -158,6 +157,6 @@ Although the LinqSpecs is targeted towards IQueryable\<T\> data source, it is po
 
     IEnumerable<Customer> customers = ...
     var spec = new CustomerFromCountrySpec(Country.Argentina);
-    var allFromArgentina = customers.Where(spec.ToExpression().Compile());
+    var result = customerRepository.Where(spec.ToExpression().Compile());
 
 Compiling of expression tree into a delegate is a very slow operation, so it's a good idea to cache the result of a compilation for reuse if it's possible.
