@@ -67,3 +67,17 @@ Usage:
     customerRepository.Find(
         CustomerSpecs.FromCountry(argentina) &&
         CustomerSpecs.EligibleForDiscount(3223));
+
+### Why does LinqSpecs use expression trees?
+
+In classic implementation of the specification pattern by Eric Evans and Martin Fowler a Specification class has one method called IsSatisfiedBy that returns a boolean value:
+
+    bool IsSatisfiedBy(T candidate)
+
+This method checks whether the candidate object matches some criteria. Such approach is simple and convenient when a query is executed in memory, but it can't be used in queries to a database.
+
+In LinqSpecs all specifications produce an expression tree:
+
+    Expression<Func<T, bool>> ToExpression()
+
+An expression can be translated to a piece of SQL query, or MongoDb query, or anything. For example, you can pass expression as a filter to IQueryable\<T\> data source from Entity Framework or NHibernate, your filter will be processed on the server side.
