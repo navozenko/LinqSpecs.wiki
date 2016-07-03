@@ -1,7 +1,6 @@
-### Logical operators AND, OR, NOT
+### Logical operations
 
-One of the most interesting features of LinqSpecs is that you can operate known specifications with "!", "&&" and "||".
-For example:
+One of the most interesting features of LinqSpecs is that you can combine known specifications with "!", "&&" and "||" operators. For example:
 
     var spec1 = new CustomerFromCountrySpec(Countries.Argentina);
     var spec2 = new CustomerPreferredSpec();
@@ -23,15 +22,3 @@ The result of and'ing, or'ing and negating specifications implements equality me
     (spec1 && spec2).Equals(spec2 && spec1);
 
 This is an useful feature when you are writing Asserts in your unit tests.
-
-### Serialization
-
-All specifications in the LinqSpecs library support serialization. If you want to make your own specification was serializable, mark it by attribute SerializableAttribute.
-
-    [Serializable]
-    public class CustomerSpecification : Specification<Customer>
-    {
-        ...
-    }
-
-Currently the AdHocSpecification class has limited support for serialization and does not allow to serialize an expression tree in some cases. For example, it can not serialize expression that contains calls of private members.
