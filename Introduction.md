@@ -1,4 +1,4 @@
-### Defining simple specifications
+## Defining simple specifications
 
 In order to define our first specification named "CustomerFromCountrySpec" we need to inherit from LinqSpec.Specification<T>:
 
@@ -43,7 +43,7 @@ The usage is very simple:
     var spec = new CustomerFromCountrySpec(Countries.Argentina);
     var customersFromArgentina = customerRepository.Find(spec);
 
-### Alternative way to expose specifications
+## Alternative way to expose specifications
 
 An alternative way of exposing specifications is with a static class:
 
@@ -68,7 +68,7 @@ Usage:
         CustomerSpecs.FromCountry(argentina) &&
         CustomerSpecs.EligibleForDiscount(3223));
 
-### Why does LinqSpecs use expression trees?
+## Why does LinqSpecs use expression trees?
 
 In classic implementation of the specification pattern by Eric Evans and Martin Fowler a Specification class has one method called IsSatisfiedBy that returns a boolean value:
 
