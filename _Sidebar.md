@@ -1,3 +1,4 @@
+* [Introduction](/navozenko/LinqSpecs/wiki/Home)
 * [Getting Started](/navozenko/LinqSpecs/wiki/Getting-Started)
 * [Operations](/navozenko/LinqSpecs/wiki/Operations)
 * [Standard specifications](/navozenko/LinqSpecs/wiki/Standard-specifications)
