@@ -36,25 +36,19 @@ So this is our implementation:
 
 Simple as is, to use this class, your repository or DAO should implement these kind of methods:
 
-    public class CustomerRepository
+    public IEnumerable<T> Find(Specification<T> specification)
     {
-        // А queryable source 
-        IQueryable<Customer> _customers = ...
- 
-        public IEnumerable<Customer> Find(Specification<Customer> specification)
-        {
-            return _customers.Where(specification).ToList();
-        }
+        return [a queryable source].Where(specification).ToList();
+    }
     
-        public int Count(Specification<Customer> specification)
-        {
-            return _customers.Count(specification);
-        }
+    public int Count(Specification<T> specification)
+    {
+        return [a queryable source].Count(specification);
     }
 
 The usage is very simple:
 
-    var customers = new CustomerRepository();
+    var customers = ...  // Our customer repository
     var spec = new CustomerFromCountrySpec(Countries.Argentina);
     var customersFromArgentina = customers.Find(spec);
 
