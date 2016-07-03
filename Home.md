@@ -150,6 +150,6 @@ In classic implementation of the specification pattern by Eric Evans and Martin 
 
     bool IsSatisfiedBy(T candidate)
 
-This method checks whether the candidate object matches some criteria. Such approach is simple and convenient when a query is executed in memory. But it can't be used in queries to a database.
+This method checks whether the candidate object matches some criteria. Such approach is simple and convenient when a query is executed in memory, but it can't be used in queries to a database.
 
-In the LinqSpecs all specifications produce an Expression<Func<T, bool>> which can be translated to a piece of SQL query, or MongoDb query, or anything. You can pass expression as a query filter to Entity Framework or NHibernate for example.
+In the LinqSpecs all specifications produce an Expression\<Func\<T, bool\>\> which can be translated to a piece of SQL query, or MongoDb query, or anything. You can pass expression as a query filter to Entity Framework or NHibernate for example.
