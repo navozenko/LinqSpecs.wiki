@@ -4,7 +4,7 @@ The AdHocSpecification is an alternative way to write a specification without wr
 
     var spec = new AdHocSpecification<Customer>(c => c.IsPreferred && !c.HasDebt);
 
-### TrueSpecification and FalseSpecification
+### TrueSpecification, FalseSpecification
 
 The TrueSpecification is satisfied by any object. The FalseSpecification is not satisfied by any object.
 
