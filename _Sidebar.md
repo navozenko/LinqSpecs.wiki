@@ -1,4 +1,4 @@
-* [Getting Started](/navozenko/LinqSpecs/wiki/Getting-Started)
+* [Defining Specifications](/navozenko/LinqSpecs/wiki/Defining-Specifications)
 * [Operations](/navozenko/LinqSpecs/wiki/Operations)
-* [Standard specifications](/navozenko/LinqSpecs/wiki/Standard-specifications)
+* [Standard Specifications](/navozenko/LinqSpecs/wiki/Standard-specifications)
 * [In-memory queries](/navozenko/LinqSpecs/wiki/Queries)
