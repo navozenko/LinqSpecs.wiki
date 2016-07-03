@@ -8,7 +8,7 @@ _Note: This is a fork of the original project [linqspecs.codeplex.com](https://l
 
 ### Defining simple specifications
 
-In order to define our first specification named "CustomersFromCountry" we need to inherit from LinqSpec.Specification<T>:
+In order to define our first specification named "CustomerFromCountrySpec" we need to inherit from LinqSpec.Specification<T>:
 
     public abstract class Specification<T>
     {
@@ -19,11 +19,11 @@ So this is our implementation:
 
     using LinqSpecs;
 
-    public class CustomerFromCountrySpecification : Specification<Customer>
+    public class CustomerFromCountrySpec : Specification<Customer>
     {
         public Country { get; set; }
     
-        public CustomersFromCountry(Country country)
+        public CustomerFromCountrySpec(Country country)
         {
             Country = country;
         }
@@ -54,7 +54,7 @@ Simple as is, to use this class, your repository or DAO should implement these k
 The usage is very simple:
 
     var customers = new CustomerRepository();
-    var specification = new CustomerFromCountrySpecification(Countries.Argentina);
+    var specification = new CustomerFromCountrySpec(Countries.Argentina);
     var customersFromArgentina = customers.Find(specification);
 
 ### Specifications and boolean operators
@@ -62,8 +62,8 @@ The usage is very simple:
 One of the most interesting features of LinqSpecs is that you can operate known specifications with "!", "&&" and "||".
 For example:
 
-    var spec1 = new CustomerFromCountrySpecification(Countries.Argentina);
-    var spec2 = new CustomerPreferredSpecification();
+    var spec1 = new CustomerFromCountrySpec(Countries.Argentina);
+    var spec2 = new CustomerPreferredSpec();
     var result = customers.Find(spec1 && !spec2);
 
 This code returns all customers from Argentina that are not preferred. The & operator work as an && (AndAlso) operator. The same for | and ||.
@@ -87,7 +87,7 @@ This is an useful feature when you are writing Asserts in your unit tests.
 
 An alternative way of exposing specifications is with a static class:
 
-    public static CustomerSpecifications
+    public static CustomerSpecs
     {
         public static Specification<Customer> FromCountry(Country country) 
         { 
@@ -105,8 +105,8 @@ An alternative way of exposing specifications is with a static class:
 Usage:
 
     customers.Find(
-        CustomerSpecifications.FromCountry(argentina) &&
-        CustomerSpecifications.EligibleForDiscount(3223));
+        CustomerSpecs.FromCountry(argentina) &&
+        CustomerSpecs.EligibleForDiscount(3223));
 
 ### TrueSpecification and FalseSpecification
 
@@ -120,16 +120,16 @@ The TrueSpecification is satisfied by any object. The FalseSpecification is not 
 
 These specifications can be useful when you want to retrieve all items from a data source or when you are building a chain of several specifications. For example:
 
-    Specification<Customer> specification = new FalseSpecification<Customer>();
+    Specification<Customer> spec = new FalseSpecification<Customer>();
     foreach (var country in countries)
-        specification |= new CustomerFromCountrySpecification(country);
-    return specification;
+        spec |= new CustomerFromCountrySpec(country);
+    return spec;
 
 ### AdHocSpecification
 
 The AdHocSpecification is an alternative way to write a specification without writing a class. You should not abuse of them, and try to write those in a single place as explained above. Also AdHocSpecification doesn't implement Equals, so two AdHocSpecifications are equal only if they are the same instance.
 
-    var specification = new AdHocSpecification<Customer>(c => c.IsPreferred && !c.HasDebt);
+    var spec = new AdHocSpecification<Customer>(c => c.IsPreferred && !c.HasDebt);
 
 ### Specification serialization
 
