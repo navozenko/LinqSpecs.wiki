@@ -150,7 +150,9 @@ In classic implementation of the specification pattern by Eric Evans and Martin 
 
     bool IsSatisfiedBy(T candidate)
 
-This method checks whether the candidate object matches some criteria. Such approach is simple and convenient when a query is executed in memory, but it can't be used in queries to a database. In LinqSpecs all specifications produce an Expression\<Func\<T, bool\>\>:
+This method checks whether the candidate object matches some criteria. Such approach is simple and convenient when a query is executed in memory, but it can't be used in queries to a database.
+
+In LinqSpecs all specifications produce an Expression\<Func\<T, bool\>\>:
 
     Expression<Func<T, bool>> ToExpression()
 
