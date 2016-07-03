@@ -1,1 +1,0 @@
-![LinqSpecs](https://github.com/navozenko/LinqSpecs/blob/master/logo.png)
