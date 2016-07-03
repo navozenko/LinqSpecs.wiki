@@ -157,3 +157,13 @@ In LinqSpecs all specifications produce an expression tree:
     Expression<Func<T, bool>> ToExpression()
 
 An expression can be translated to a piece of SQL query, or MongoDb query, or anything. For example, you can pass expression as a filter to IQueryable\<T\> data source from Entity Framework or NHibernate, your filter will be processed on the server side.
+
+### In-memory queries
+
+Although the LinqSpecs is targeted towards IQueryable\<T\> data source, it is possible to use LinqSpecs specifications for filtering an IEnumerable\<T\> collections and also for other checks in memory:
+
+    IEnumerable<Customer> customers = ...
+    var spec = new CustomerFromCountrySpec(Country.Argentina);
+    var allFromArgentina = customers.Where(fromArgentina.ToExpression().Compile());
+
+Compiling of expression tree into a delegate is a very slow operation, so it's a good idea to cache the result of a compilation for reuse if it's possible.
