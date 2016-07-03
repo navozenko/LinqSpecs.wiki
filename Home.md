@@ -38,24 +38,25 @@ Simple as is, to use this class, your repository or DAO should implement these k
 
     public class CustomerRepository
     {
-        ...
-
+        // А queryable source 
+        IQueryable<Customer> _customers = ...
+ 
         public IEnumerable<T> Find(Specification<T> specification)
         {
-            return [a queryable source].Where(specification).ToList();
+            return _customers.Where(specification).ToList();
         }
     
         public int Count(Specification<T> specification)
         {
-            return [a queryable source].Count(specification);
+            return _customers.Count(specification);
         }
     }
 
 The usage is very simple:
 
     var customers = new CustomerRepository();
-    var specification = new CustomerFromCountrySpec(Countries.Argentina);
-    var customersFromArgentina = customers.Find(specification);
+    var spec = new CustomerFromCountrySpec(Countries.Argentina);
+    var customersFromArgentina = customers.Find(spec);
 
 ### Specifications and boolean operators
 
@@ -91,7 +92,7 @@ An alternative way of exposing specifications is with a static class:
     {
         public static Specification<Customer> FromCountry(Country country) 
         { 
-            return new CustomerFromCountrySpecification(country);
+            return new CustomerFromCountrySpec(country);
         }
 
         public static Specification<Customer> EligibleForDiscount(decimal discount)
