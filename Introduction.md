@@ -1,6 +1,6 @@
 ### Defining simple specifications
 
-In order to define our first specification named "CustomerFromCountrySpec" we need to inherit from LinqSpec.Specification<T>:
+In order to define our first specification named "CustomerFromCountrySpec" we need to inherit from Specification\<T\>:
 
     public abstract class Specification<T>
     {
