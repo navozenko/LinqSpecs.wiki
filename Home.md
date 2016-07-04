@@ -8,3 +8,5 @@ Almost all users of LINQ create specifications in their daily work, but most of 
 * [Operations](/navozenko/LinqSpecs/wiki/Operations)
 * [Classes](/navozenko/LinqSpecs/wiki/Standard Specification Classes)
 * [In-memory queries](/navozenko/LinqSpecs/wiki/Queries)
+
+This is a continuation of original project [linqspecs.codeplex.com](https://linqspecs.codeplex.com) by [José F. Romaniello] (https://github.com/jfromaniello)
