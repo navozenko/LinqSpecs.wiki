@@ -84,6 +84,21 @@ One of the most interesting features of LinqSpecs is that you can combine known 
 
 This code returns all customers from Argentina that are not preferred. The & operator work as an && (AndAlso) operator. The same for | and ||.
 
+### Comparing
+
+The result of and'ing, or'ing and negating specifications implements equality members. That's said:
+
+    // This returns true
+    (spec1 && spec2).Equals(spec1 && spec2);
+
+    // This returns true
+    (spec1 && (spec2 || !spec3)).Equals(spec1 && (spec2 || !spec3));
+
+    // This returns false, because AndAlso and OrElse are not commutable operations
+    (spec1 && spec2).Equals(spec2 && spec1);
+
+This is an useful feature when you are writing Asserts in your unit tests.
+
 ### AdHocSpecification
 
 The AdHocSpecification is an alternative way to write a specification without writing a class. You should not abuse of them, and try to write those in a single place as explained above. Also AdHocSpecification doesn't implement Equals, so two AdHocSpecifications are equal only if they are the same instance.
@@ -116,10 +131,6 @@ Although the LinqSpecs is targeted towards IQueryable\<T\> data source, it is po
     var result = customerRepository.Where(spec.ToExpression().Compile());
 
 Compiling of expression tree into a delegate is a very slow operation, so it's a good idea to cache the result of a compilation for reuse if it's possible.
-
-### Tutorials
-
-Please visit the [LinqSpecs Wiki](https://github.com/navozenko/LinqSpecs/wiki) for more information.
 
 # License
 
