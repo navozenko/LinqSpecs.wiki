@@ -2,7 +2,7 @@ LinqSpecs is a framework that will help you to create specifications for LINQ qu
 
 Almost all users of LINQ create specifications in their daily work, but most of them write those specifications scattered all over the code. The idea behind this project is to help the user to write, test and expose specifications as first-class objects.
 
-_**Note that the current 2.x version of the LinqSpecs is not compatible with 1.x version.**_
+_**Note that a current 2.x version of the LinqSpecs is not compatible with 1.x version.**_
 
 ## Resources
 
