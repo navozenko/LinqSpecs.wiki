@@ -14,6 +14,8 @@ So this is our implementation:
 ```csharp
 using LinqSpecs;
 
+public enum Country { Argentina, France, Italia, ... }
+
 public class CustomerFromCountrySpec : Specification<Customer>
 {
     public Country Country { get; set; }
@@ -47,7 +49,7 @@ public int Count(Specification<T> specification)
 The usage is very simple:
 
 ```csharp
-var spec = new CustomerFromCountrySpec(Countries.Argentina);
+var spec = new CustomerFromCountrySpec(Country.Argentina);
 var customersFromArgentina = customerRepository.Find(spec);
 ```
 
